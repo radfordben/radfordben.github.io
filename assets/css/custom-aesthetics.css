@@ -1,0 +1,156 @@
+/* Custom Aesthetics - benradford.xyz */
+:root {
+    --bg-dark: #07090f;
+    --bg-mesh: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339,49%,30%,0.2) 0, transparent 50%);
+    --text-primary: #f8f9fa;
+    --text-secondary: #a1a1aa;
+    --accent-gradient: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%);
+    --nav-bg: rgba(7, 9, 15, 0.65);
+}
+
+body {
+    background-color: var(--bg-dark) !important;
+    background-image: var(--bg-mesh) !important;
+    background-attachment: fixed;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', sans-serif !important;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .home-title, .hero-main-text, .jumbo {
+    font-family: 'Outfit', sans-serif !important;
+    color: var(--text-primary) !important;
+}
+
+/* Glassmorphic Navbar */
+.navbar {
+    background: var(--nav-bg) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-item, .navbar-link {
+    color: var(--text-secondary) !important;
+    transition: color 0.3s ease, background 0.3s ease !important;
+}
+
+.navbar-item:hover, .navbar-item:focus {
+    color: #fff !important;
+    background: transparent !important;
+}
+
+/* Hero Section */
+.aesthetic-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 100px); /* Account for navbar */
+    text-align: center;
+    padding: 2rem;
+}
+
+.aesthetic-hero-content {
+    max-width: 800px;
+}
+
+.hero-main-text {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.03em;
+}
+
+.hero-sub-text {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+}
+
+.gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+.hero-contact {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.aesthetic-link {
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.aesthetic-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: #fff;
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+.aesthetic-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Animations */
+.slide-up-anim-1 {
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.slide-up-anim-2 {
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.slide-up-anim-3 {
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Adjustments */
+@media screen and (max-width: 768px) {
+    .hero-main-text {
+        font-size: 2.25rem;
+    }
+    .hero-sub-text {
+        font-size: 1.1rem;
+    }
+}
