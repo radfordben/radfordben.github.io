@@ -96,6 +96,10 @@ defaults:
     values:
       layout: Post
       content-type: notes
+  - scope:
+      path: "family-tree"
+    values:
+      sitemap: false
 
 
 # Exclude from processing.
