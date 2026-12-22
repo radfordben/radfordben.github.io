@@ -114,6 +114,17 @@ exclude:
   - _notes/000 Inbox
   - _notes/200 Private
   - _notes/300 Templates
+  - Gemfile
+  - Gemfile.lock
+  - Dockerfile
+  - docker-compose.yml
+  - debug.yml
+  - blog.code-workspace
+  - README.md
+  - LICENSE
+  - .DS_Store
+  - _notes/.DS_Store
+  - _notes/Public/.DS_Store
 #   - .sass-cache/
 #   - .jekyll-cache/
 #   - gemfiles/
