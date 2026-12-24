@@ -1,7 +1,7 @@
 ---
-layout: Post
+layout: Alpine
 permalink: /curations
 title: Curations
-content-type: static
 ---
-Under construction.
+
+[2023 Reading](/note/2023-Reading)

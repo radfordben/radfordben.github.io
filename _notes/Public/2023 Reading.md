@@ -1,4 +1,7 @@
 ---
+layout: Alpine
+display_title: 2023 Reading
+featured: 3
 title : 📚 2023 Reading
 feed: show
 date : 29-12-2023

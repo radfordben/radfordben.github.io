@@ -1,8 +1,5 @@
 ---
-layout: Post
+layout: Alpine
 permalink: /words
-feedformat: card
-title: Words
+title: Essays
 ---
-
-*Collections of words often in the form of essays or musings of various lengths and degrees of completion.*

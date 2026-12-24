@@ -1,4 +1,7 @@
 ---
+layout: Alpine
+display_title: Symbiosis
+featured: 2
 title : 🤝 Symbiosis
 feed: show
 date : 22-12-2023

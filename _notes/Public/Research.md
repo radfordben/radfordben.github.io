@@ -1,4 +1,7 @@
 ---
+layout: Alpine
+display_title: Research
+featured: 1
 title : 🔎 Research
 feed: show
 date : 04-02-2024

@@ -1,0 +1,9 @@
+- name: Tipoff
+  url: https://github.com/radfordben/tipoff
+  description: Follow the NBA playoffs in your terminal.
+- name: Varc
+  url: https://www.benradford.xyz/varc/
+  description: Replay a ski run and compare the timing of your turns.
+- name: HermeSpecs
+  url: https://github.com/radfordben/hermespecs-app
+  description: A voice interface for an AI assistant on Ray-Ban Meta glasses.

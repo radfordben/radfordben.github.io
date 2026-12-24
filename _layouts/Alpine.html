@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+{% assign heading = page.display_title | default: page.title %}
+{% assign essays = site.notes | where: "feed", "show" | sort: "date" | reverse %}
+{% assign origin = "https://www.benradford.xyz" %}
+{% capture title %}{{ heading | escape }}{% unless page.url == "/" %} · {{ site.heading | escape }}{% endunless %}{% endcapture %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{% if page.url == '/' %}Ben Radford. Thinker. Tinkerer. Human. Essays and projects.{% else %}{{ content | strip_html | normalize_whitespace | truncate: 155 | default: title | escape }}{% endif %}">
+  <meta name="theme-color" content="#fcf9f3">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:type" content="{% if page.collection == 'notes' %}article{% else %}website{% endif %}">
+  <meta property="og:image" content="{{ origin }}/assets/img/parry-wide.webp">
+  <meta property="og:url" content="{{ page.url | relative_url | prepend: origin }}">
+  <link rel="canonical" href="{{ page.url | relative_url | prepend: origin }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/mark.svg' | relative_url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ '/assets/fonts/newsreader.woff2' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/alpine.css' | relative_url }}">
+  {% if jekyll.environment == "production" %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JX34Q0P3P1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JX34Q0P3P1');
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="inset">
+    <nav aria-label="Main">
+      <a class="mark" href="{{ '/' | relative_url }}" aria-label="Ben Radford home">&lt;br&gt;</a>
+      <a href="{{ '/about' | relative_url }}"{% if page.url == '/about' %} aria-current="page"{% endif %}>About</a>
+      <a href="mailto:benwradford@gmail.com" aria-label="Connect by email">Connect<span class="arrow outbound" aria-hidden="true"></span></a>
+    </nav>
+  </header>
+  <main id="main">
+    {% if page.url == '/' %}
+      {% include Homepage.html %}
+    {% else %}
+      <article class="reader inset">
+        <a class="back" href="{{ '/' | relative_url }}">← Home</a>
+        <h1>{{ heading | escape }}</h1>
+        {% case page.url %}
+          {% when '/words' %}
+            <form role="search" hidden id="filter">
+              <label for="query">Search essays</label>
+              <input type="search" id="query" autocomplete="off">
+            </form>
+            <ul class="entries" id="essays">
+              {% for essay in essays %}
+              <li data-text="{{ essay.content | strip_html | normalize_whitespace | escape }}">
+                <a href="{{ essay.url | relative_url }}">{{ essay.display_title | default: essay.title | escape }}<span class="arrow" aria-hidden="true"></span></a>
+              </li>
+              {% endfor %}
+            </ul>
+            <p role="status" id="result"></p>
+            <script>
+              const form = document.getElementById('filter');
+              const query = document.getElementById('query');
+              const rows = document.querySelectorAll('#essays li');
+              function filterEssays() {
+                const term = query.value.trim().toLowerCase();
+                let count = 0;
+                for (const row of rows) {
+                  row.hidden = !(row.textContent + ' ' + row.dataset.text).toLowerCase().includes(term);
+                  if (!row.hidden) count++;
+                }
+                document.getElementById('result').textContent = !term ? '' :
+                  count === 0 ? 'No essays found.' : count === 1 ? '1 essay' : count + ' essays';
+              }
+              form.hidden = false;
+              form.addEventListener('submit', event => event.preventDefault());
+              query.addEventListener('input', filterEssays);
+              window.addEventListener('pageshow', filterEssays);
+            </script>
+          {% when '/ideas' %}
+            <ul class="entries descriptions">
+              {% for project in site.data.projects %}
+              <li><a href="{{ project.url | escape }}"><span>{{ project.name | escape }}
+                <small>{{ project.description | escape }}</small></span><span class="arrow outbound" aria-hidden="true"></span></a></li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div class="prose">{{ content }}</div>
+            {% if page.url == '/about' %}
+              <div class="profiles">
+                <a href="https://linkedin.com/in/benwradford">LinkedIn</a>
+                <a href="https://x.com/bwradford">X</a></div>
+            {% endif %}
+        {% endcase %}
+        <footer>
+          <a href="{{ '/words' | relative_url }}">Essays</a>
+          <a href="{{ '/ideas' | relative_url }}">Projects</a>
+          <p>{{ site.copyright.msg | escape }}</p>
+        </footer>
+      </article>
+    {% endif %}
+  </main>
+</body>
+</html>

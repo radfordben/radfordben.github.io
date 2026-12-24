@@ -1,7 +1,5 @@
 ---
-layout: Post
+layout: Alpine
 permalink: /ideas
-title: Ideas
-content-type: static
+title: Projects
 ---
-Under construction.

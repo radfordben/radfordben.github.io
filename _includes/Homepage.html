@@ -1,14 +1,34 @@
-<div class="home-intro aesthetic-hero">
-    <div class="aesthetic-hero-content">
-        <h1 class="hero-main-text slide-up-anim-1">
-            I am a father, a husband, a <span class="gradient-text">technologist</span>, and a <span class="gradient-text">thinker</span>.
-        </h1>
-        <p class="hero-sub-text slide-up-anim-2">
-            This is my digital garden. It is being planted.
-        </p>
-        <div class="hero-contact slide-up-anim-3">
-            Connect on <a href="https://twitter.com/bwradford" class="aesthetic-link">X</a> or <a href="https://linkedin.com/in/benwradford" class="aesthetic-link">LinkedIn</a>.
-            Shoot me a <a href="mailto:benwradford@gmail.com" class="aesthetic-link">note</a>.
-        </div>
-    </div>
+<div class="cover">
+  <div class="intro">
+    <h1>{{ site.heading | escape }}</h1>
+    <p><a href="{{ '/words' | relative_url }}">Thinker.</a>
+      <a href="{{ '/ideas' | relative_url }}">Tinkerer.</a>
+      <a href="{{ '/about' | relative_url }}">Human.</a></p>
+  </div>
+  <picture>
+    <source media="(max-width: 44rem)" srcset="{{ '/assets/img/parry-small.webp' | relative_url }}" width="1254" height="1254">
+    <img src="{{ '/assets/img/parry-wide.webp' | relative_url }}" width="1984" height="793" fetchpriority="high"
+      alt="A mother and her two daughters, all with blonde ponytails, hold hands on the trail behind a runner. A chocolate Lab follows. Across the valley, a skier carves turns below Parry Peak.">
+  </picture>
+</div>
+<div class="indexes inset">
+  <section aria-labelledby="essays">
+    <h2 id="essays"><a href="{{ '/words' | relative_url }}">Essays</a></h2>
+    <ul class="entries">
+      {% assign picks = essays | sort: "featured" %}
+      {% for essay in picks %}
+        {% if essay.featured %}
+        <li><a href="{{ essay.url | relative_url }}">{{ essay.display_title | default: essay.title | escape }}<span class="arrow" aria-hidden="true"></span></a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+  <section aria-labelledby="projects">
+    <h2 id="projects"><a href="{{ '/ideas' | relative_url }}">Projects</a></h2>
+    <ul class="entries">
+      {% for project in site.data.projects %}
+        <li><a href="{{ project.url | escape }}">{{ project.name | escape }}<span class="arrow outbound" aria-hidden="true"></span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
 </div>

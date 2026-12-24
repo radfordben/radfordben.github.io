@@ -1,4 +1,6 @@
 ---
+layout: Alpine
+display_title: Hello World
 title : 🌎 Hello World
 feed: show
 date : 22-12-2023
